@@ -125,6 +125,8 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   border-radius: 27px;
   background: #fff;
   box-shadow: inset 0 0 0 1px #6d7072;
@@ -155,6 +157,7 @@ body {
 
 .status-bar {
   height: 31px;
+  flex: 0 0 31px;
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -167,6 +170,7 @@ body {
 
 .chat-header {
   height: 48px;
+  flex: 0 0 48px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid #ececec;
@@ -233,14 +237,18 @@ body {
 }
 
 .chat-body {
-  height: 337px;
+  height: auto;
+  min-height: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: 13px 9px 4px;
   background: #fff;
-  overflow: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
+.chat-body::-webkit-scrollbar { display: none; }
 .chat-bubble {
   max-width: 132px;
   margin: 0 0 6px;
@@ -376,6 +384,7 @@ body {
 
 .chat-footer {
   height: 46px;
+  flex: 0 0 46px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -422,7 +431,7 @@ body {
 }
 
 .phone-right .chat-body.keyboard-visible {
-  height: 337px;
+  height: auto;
   padding-top: 13px;
 }
 .keyboard-footer { border-bottom: 1px solid #ddd; }
@@ -498,13 +507,52 @@ body {
 
 @media (max-width: 600px) {
   :root { --phone-w: 180px; --phone-h: 386px; }
-  .showcase { gap: 14px; width: 100%; height: 100vh; }
-  .chat-body { height: 273px; }
-  .phone-right .chat-body.keyboard-visible { height: 273px; }
+  html, body { height: 100%; }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: max(12px, env(safe-area-inset-top)) 0 168px;
+  }
+  .showcase {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: 1 1 auto;
+    gap: 14px;
+    background: none;
+  }
   .keyboard { height: 128px; }
   .keyboard-row { height: 27px; }
   .keyboard-row span { width: 14px; height: 22px; }
   .keyboard-row .wide { width: 20px; }
   .keyboard-tools { height: 22px; }
   .keyboard-tools span { height: 22px; }
+  .editor-panel {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(100% - 20px);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+  }
+  .editor-panel label { grid-column: span 3; }
+  .editor-panel .message-input-label { grid-column: 1 / -1; }
+  .editor-button { grid-column: span 2; width: 100%; padding: 0 4px; }
+}
+
+@media (max-width: 600px) and (max-height: 600px) {
+  .phone { transform: scale(.9); }
+}
+
+@media (max-width: 600px) and (max-height: 540px) {
+  .phone { transform: scale(.78); }
+}
+
+@media (max-width: 600px) and (max-height: 440px) {
+  .phone { transform: scale(.56); }
+}
+
+@media (max-width: 600px) and (max-height: 360px) {
+  .phone { transform: scale(.45); }
 }
