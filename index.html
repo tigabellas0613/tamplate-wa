@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smartphone Messaging Chat App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="showcase" aria-label="Mockup aplikasi chat pada smartphone">
+    <div class="phone phone-right">
+      <div class="phone-frame">
+        <div class="side-button left"></div>
+        <div class="side-button right"></div>
+        <div class="screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar"><span>9:41</span><span class="status-icons">● ◔ ▰</span></div>
+          <header class="chat-header">
+            <button class="back">‹</button>
+            <div class="user-avatar">
+              <svg class="zodiac-wheel" viewBox="0 0 100 100" role="img" aria-label="Roda zodiak">
+                <defs>
+                  <radialGradient id="zodiacSky" cx="48%" cy="42%">
+                    <stop offset="0" stop-color="#234f91"/>
+                    <stop offset="1" stop-color="#081638"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="50" fill="url(#zodiacSky)"/>
+                <g class="wheel-lines" fill="none" stroke="#a9d8ff">
+                  <circle cx="50" cy="50" r="43"/>
+                  <circle cx="50" cy="50" r="32"/>
+                  <circle cx="50" cy="50" r="17"/>
+                  <path d="M50 7v11m21-5-6 10m21 9-10 6m17 12H82m1 22-11-6m-1 22-6-10m-15 17V82m-21 1 6-11m-21-1 10-6M7 50h11m-1-21 11 6m1-22 6 10"/>
+                  <path d="m31 35 6 3 6-7 7 11 7-5 8 8m-31 13 7-5 6 7 7-9 8 4"/>
+                </g>
+                <g class="wheel-stars" fill="#d9efff">
+                  <circle cx="25" cy="25" r="1"/><circle cx="38" cy="21" r=".8"/>
+                  <circle cx="66" cy="25" r="1"/><circle cx="77" cy="43" r=".8"/>
+                  <circle cx="70" cy="72" r="1"/><circle cx="35" cy="73" r=".8"/>
+                  <circle cx="22" cy="57" r="1"/><circle cx="57" cy="63" r=".8"/>
+                  <circle cx="46" cy="48" r="1"/><circle cx="58" cy="37" r=".8"/>
+                  <circle cx="43" cy="61" r=".8"/><circle cx="52" cy="27" r=".8"/>
+                </g>
+                <g class="wheel-signs" text-anchor="middle" dominant-baseline="central">
+                  <text data-sign="♈" x="50" y="12">♈</text><text data-sign="♉" x="69" y="17">♉</text>
+                  <text data-sign="♊" x="83" y="31">♊</text><text data-sign="♋" x="88" y="50">♋</text>
+                  <text data-sign="♌" x="83" y="69">♌</text><text data-sign="♍" x="69" y="83">♍</text>
+                  <text data-sign="♎" x="50" y="88">♎</text><text data-sign="♏" x="31" y="83">♏</text>
+                  <text data-sign="♐" x="17" y="69">♐</text><text data-sign="♑" x="12" y="50">♑</text>
+                  <text data-sign="♒" x="17" y="31">♒</text><text data-sign="♓" x="31" y="17">♓</text>
+                </g>
+                <circle cx="50" cy="50" r="2" fill="#e1f4ff"/>
+              </svg>
+              <i></i>
+            </div>
+            <div class="user-meta"><strong>John</strong><small>Active now</small></div>
+            <button class="video">▣</button>
+          </header>
+          <div class="chat-body keyboard-visible">
+            <p class="chat-bubble gray">Got any plans for the weekend?</p>
+            <p class="chat-bubble blue">Thinking of hiking the beach.<br>Wanna join?</p>
+            <p class="chat-bubble gray right">Sounds awesome!<br>What time are you going?</p>
+            <p class="chat-bubble blue">How about 10 AM? We can<br>grab brunch first!</p>
+            <div class="voice-message">
+              <button>▶</button>
+              <div class="waveform">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <time>00:25</time>
+            </div>
+            <small class="voice-caption">Which restaurant do you suggest?</small>
+          </div>
+          <footer class="chat-footer keyboard-footer">
+            <button class="plus">＋</button>
+            <div class="message-field keyboard-input">iMessage</div>
+            <button class="mic">●</button>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="editor-panel" id="editorPanel">
+    <label>
+      <span>Nama</span>
+      <input id="contactInput" value="John" maxlength="24">
+    </label>
+    <label class="gender-label">
+      <span>Rasi bintang</span>
+      <select id="zodiacInput" aria-label="Pilih simbol rasi bintang">
+        <option value="♈">♈ Aries</option>
+        <option value="♉">♉ Taurus</option>
+        <option value="♊">♊ Gemini</option>
+        <option value="♋">♋ Cancer</option>
+        <option value="♌">♌ Leo</option>
+        <option value="♍">♍ Virgo</option>
+        <option value="♎">♎ Libra</option>
+        <option value="♏">♏ Scorpio</option>
+        <option value="♐">♐ Sagittarius</option>
+        <option value="♑">♑ Capricorn</option>
+        <option value="♒">♒ Aquarius</option>
+        <option value="♓">♓ Pisces</option>
+      </select>
+    </label>
+    <label class="message-input-label">
+      <span>Pesan</span>
+      <input id="messageInput" placeholder="Tulis pesan baru..." autocomplete="off">
+    </label>
+    <button class="editor-button" id="sendReceived" type="button">Masuk</button>
+    <button class="editor-button primary" id="sendSent" type="button">Kirim</button>
+    <button class="editor-button play" id="playChat" type="button">▶ Play chat</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
