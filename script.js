@@ -3,13 +3,6 @@ const contactInput = document.getElementById("contactInput");
 const zodiacInput = document.getElementById("zodiacInput");
 const messageInput = document.getElementById("messageInput");
 
-const initialMessages = [
-  { type: "gray", text: "Got any plans for the weekend?" },
-  { type: "blue", text: "Thinking of hiking the beach.<br>Wanna join?" },
-  { type: "gray right", text: "Sounds awesome!<br>What time are you going?" },
-  { type: "blue", text: "How about 10 AM? We can<br>grab brunch first!" }
-];
-
 function escapeHtml(text) {
   const temp = document.createElement("div");
   temp.textContent = text;
@@ -66,29 +59,6 @@ messageInput.addEventListener("keydown", event => {
 });
 
 document.getElementById("playChat").addEventListener("click", () => {
-  const sequence = [
-    { type: "gray", text: "Got any plans for the weekend?" },
-    { type: "blue", text: "Thinking of hiking the beach.\nWanna join?" },
-    { type: "gray right", text: "Sounds awesome!\nWhat time are you going?" },
-    { type: "blue", text: "How about 10 AM? We can\ngrab brunch first!" }
-  ];
-
   chatBody.querySelectorAll(".chat-bubble").forEach(bubble => bubble.remove());
-  chatBody.querySelectorAll(".voice-message, .voice-caption").forEach(element => {
-    element.style.display = "none";
-  });
-
-  let index = 0;
-  const timer = setInterval(() => {
-    if (index >= sequence.length) {
-      clearInterval(timer);
-      chatBody.querySelectorAll(".voice-message, .voice-caption").forEach(element => {
-        element.style.display = "";
-      });
-      return;
-    }
-
-    const item = sequence[index++];
-    chatBody.appendChild(makeEditableBubble(item.text, item.type));
-  }, 700);
+  chatBody.querySelectorAll(".voice-message, .voice-caption").forEach(element => element.remove());
 });
