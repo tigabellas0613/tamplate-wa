@@ -54,10 +54,6 @@ function sendMessage(type) {
 document.getElementById("sendSent").addEventListener("click", () => sendMessage("blue"));
 document.getElementById("sendReceived").addEventListener("click", () => sendMessage("gray"));
 
-messageInput.addEventListener("keydown", event => {
-  if (event.key === "Enter") sendMessage("blue");
-});
-
 document.getElementById("playChat").addEventListener("click", () => {
   chatBody.querySelectorAll(".chat-bubble").forEach(bubble => bubble.remove());
   chatBody.querySelectorAll(".voice-message, .voice-caption").forEach(element => element.remove());
