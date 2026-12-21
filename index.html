@@ -57,6 +57,14 @@
             <button class="video">▣</button>
           </header>
           <div class="chat-body keyboard-visible">
+            <div class="chat-sky" aria-hidden="true">
+              <div class="sky-cloud cloud-one"><i></i><i></i></div>
+              <div class="sky-cloud cloud-two"><i></i><i></i></div>
+              <div class="sky-cloud cloud-three"><i></i><i></i></div>
+              <div class="sky-cloud cloud-four"><i></i><i></i></div>
+              <div class="sky-cloud cloud-five"><i></i><i></i></div>
+            </div>
+            <div class="chat-messages"></div>
           </div>
           <footer class="chat-footer keyboard-footer">
             <button class="plus">＋</button>
@@ -92,7 +100,7 @@
     </label>
     <label class="message-input-label">
       <span>Pesan</span>
-      <input id="messageInput" placeholder="Tulis pesan baru..." autocomplete="off">
+      <textarea id="messageInput" placeholder="Tulis pesan baru..." rows="2"></textarea>
     </label>
     <button class="editor-button" id="sendReceived" type="button">Masuk</button>
     <button class="editor-button primary" id="sendSent" type="button">Kirim</button>

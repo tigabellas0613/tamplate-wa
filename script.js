@@ -1,4 +1,4 @@
-const chatBody = document.querySelector(".phone-right .chat-body");
+const chatBody = document.querySelector(".phone-right .chat-messages");
 const contactInput = document.getElementById("contactInput");
 const zodiacInput = document.getElementById("zodiacInput");
 const messageInput = document.getElementById("messageInput");
