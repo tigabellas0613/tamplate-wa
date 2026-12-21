@@ -54,7 +54,35 @@ function sendMessage(type) {
 document.getElementById("sendSent").addEventListener("click", () => sendMessage("blue"));
 document.getElementById("sendReceived").addEventListener("click", () => sendMessage("gray"));
 
-document.getElementById("playChat").addEventListener("click", () => {
-  chatBody.querySelectorAll(".chat-bubble").forEach(bubble => bubble.remove());
-  chatBody.querySelectorAll(".voice-message, .voice-caption").forEach(element => element.remove());
+const playButton = document.getElementById("playChat");
+let playbackTimer = null;
+let queuedBubbles = [];
+
+function playNextBubble() {
+  const bubble = queuedBubbles.shift();
+  if (!bubble) {
+    playbackTimer = null;
+    return;
+  }
+
+  chatBody.appendChild(bubble);
+  if (queuedBubbles.length) playbackTimer = setTimeout(playNextBubble, 700);
+}
+
+playButton.addEventListener("click", () => {
+  if (playbackTimer !== null) clearTimeout(playbackTimer);
+
+  queuedBubbles.forEach(bubble => chatBody.appendChild(bubble));
+  queuedBubbles = [];
+
+  const bubbles = [...chatBody.querySelectorAll(".chat-bubble")];
+  if (!bubbles.length) {
+    playbackTimer = null;
+    return;
+  }
+
+  bubbles.forEach(bubble => bubble.remove());
+  chatBody.appendChild(bubbles[0]);
+  queuedBubbles = bubbles.slice(1);
+  playbackTimer = queuedBubbles.length ? setTimeout(playNextBubble, 700) : null;
 });
