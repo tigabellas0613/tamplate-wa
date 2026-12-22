@@ -63,7 +63,11 @@
             </button>
           </header>
           <div class="chat-body keyboard-visible">
-            <div class="chat-messages"></div>
+            <div class="chat-messages">
+              <div class="typing-indicator" id="typingIndicator" role="status" aria-label="Typing..." aria-live="polite" hidden>
+                <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+            </div>
           </div>
           <footer class="chat-footer keyboard-footer">
             <button class="plus" type="button" aria-label="Opsi lampiran">＋</button>
@@ -74,6 +78,25 @@
               </svg>
             </button>
           </footer>
+          <div class="keyboard" role="img" aria-label="Keyboard QWERTY">
+            <div class="keyboard-row">
+              <span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span>
+              <span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span>
+            </div>
+            <div class="keyboard-row middle">
+              <span>A</span><span>S</span><span>D</span><span>F</span><span>G</span>
+              <span>H</span><span>J</span><span>K</span><span>L</span>
+            </div>
+            <div class="keyboard-row bottom">
+              <span class="wide">⇧</span><span>Z</span><span>X</span><span>C</span>
+              <span>V</span><span>B</span><span>N</span><span>M</span><span class="wide">⌫</span>
+            </div>
+            <div class="keyboard-tools">
+              <span class="globe">◎</span><span>123</span><span class="space"></span>
+              <span class="return">return</span>
+            </div>
+          </div>
+          <div class="home-indicator dark"></div>
         </div>
       </div>
     </div>
@@ -101,10 +124,19 @@
         <option value="♓">♓ Pisces</option>
       </select>
     </label>
-    <label class="message-input-label">
-      <span>Pesan</span>
+    <div class="message-input-label">
+      <label for="messageInput">Pesan</label>
+      <label class="message-time-label" for="messageTimeInput">
+        Detik
+        <input id="messageTimeInput" type="number" value="3" min="0" step="0.1" required aria-label="Waktu pesan dalam detik sejak pemutaran dimulai">
+      </label>
       <textarea id="messageInput" placeholder="Tulis pesan baru..." rows="2"></textarea>
-    </label>
+      <select id="messageStyleInput" aria-label="Gaya tulisan">
+        <option value="normal">Normal</option>
+        <option value="italic">Italic</option>
+        <option value="bold-italic">Bold Italic</option>
+      </select>
+    </div>
     <button class="editor-button" id="sendReceived" type="button">Masuk</button>
     <button class="editor-button primary" id="sendSent" type="button">Kirim</button>
     <button class="editor-button play" id="playChat" type="button">▶ Play chat</button>
