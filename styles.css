@@ -16,7 +16,8 @@ body {
   place-items: center;
   background: #f4f6f7;
   font-family: Arial, Helvetica, sans-serif;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .editor-panel {
@@ -26,6 +27,8 @@ body {
   bottom: 12px;
   width: min(800px, calc(100vw - 24px));
   min-height: 58px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
   transform: translateX(-50%);
   display: grid;
   grid-template-columns: 110px 90px minmax(160px, 1fr) auto auto auto;
@@ -37,6 +40,7 @@ body {
   background: rgba(255, 255, 255, .96);
   box-shadow: 0 10px 30px rgba(27, 41, 48, .16);
   backdrop-filter: blur(10px);
+  overflow-y: auto;
 }
 .editor-panel label {
   min-width: 0;
@@ -44,44 +48,44 @@ body {
   flex-direction: column;
   gap: 3px;
   color: #78827f;
-  font-size: 12px;
+  font-size: .75rem;
   font-weight: 700;
 }
 .editor-panel input,
 .editor-panel textarea,
 .editor-panel select {
   width: 100%;
-  height: 34px;
+  height: 2.125rem;
   border: 1px solid #dde5e1;
   border-radius: 8px;
   padding: 0 9px;
   outline: 0;
   background: #f8faf9;
   color: #202724;
-  font-size: 14px;
+  font-size: .875rem;
 }
 .editor-panel input:focus,
 .editor-panel textarea:focus,
 .editor-panel select:focus { border-color: #69b492; background: #fff; }
 .editor-panel select { padding: 0 5px; cursor: pointer; }
 .editor-panel textarea {
-  height: 48px;
-  min-height: 48px;
-  padding: 7px 9px;
+  height: 3rem;
+  min-height: 3rem;
+  padding: .4375rem .5625rem;
   resize: vertical;
   font: inherit;
-  font-size: 14px;
+  font-size: .875rem;
   font-weight: 400;
 }
 .editor-panel .message-input-label {
   min-width: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 42px auto;
-  grid-template-rows: auto 48px;
+  grid-template-rows: auto 3rem;
   align-items: center;
   gap: 3px 6px;
   color: #78827f;
-  font-size: 12px;
+  font-size: .75rem;
   font-weight: 700;
 }
 .message-input-label > label[for="messageInput"] { grid-column: 1; grid-row: 1; }
@@ -90,13 +94,13 @@ body {
   grid-row: 1;
   gap: 2px;
   align-items: center;
-  font-size: 10px;
+  font-size: .625rem;
 }
 .message-time-label input {
   width: 42px;
-  height: 24px;
+  height: 1.5rem;
   padding: 0 3px;
-  font-size: 12px;
+  font-size: .75rem;
 }
 .message-input-label textarea {
   grid-column: 1 / -1;
@@ -106,19 +110,19 @@ body {
   grid-column: 3;
   grid-row: 1;
   width: auto;
-  height: 24px;
+  height: 1.5rem;
   max-width: 140px;
   padding: 0 6px;
-  font-size: 12px;
+  font-size: .75rem;
 }
 .editor-button {
-  height: 34px;
+  height: 2.125rem;
   border: 1px solid #dce5e1;
   border-radius: 8px;
   padding: 0 10px;
   background: #fff;
   color: #52605b;
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -146,14 +150,85 @@ body {
   filter: drop-shadow(0 10px 12px rgba(27, 41, 48, .12));
 }
 
+#assistiveBtn {
+  position: fixed;
+  right: 18px;
+  bottom: 90px;
+  z-index: 9999;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, .55);
+  color: inherit;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity .4s;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .3);
+}
+#assistiveBtn.idle { opacity: .4; }
+#assistiveBtn .mid {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(160, 160, 160, .65);
+  pointer-events: none;
+}
+#assistiveBtn .core {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .95);
+  pointer-events: none;
+}
+#assistiveBtn:active .core { transform: scale(.92); }
+#assistiveBtn:focus-visible { outline: 2px solid #007aff; outline-offset: 2px; }
+@media (max-width: 600px) {
+  #assistiveBtn { width: 38px; height: 38px; right: 14px; bottom: 80px; }
+  #assistiveBtn .mid { width: 29px; height: 29px; }
+  #assistiveBtn .core { width: 18px; height: 18px; }
+}
+@media (max-width: 360px) {
+  #assistiveBtn { width: 34px; height: 34px; }
+  #assistiveBtn .mid { width: 26px; height: 26px; }
+  #assistiveBtn .core { width: 16px; height: 16px; }
+}
+
+.phone-render {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1080px;
+  height: 1920px;
+  transform-origin: top left;
+  will-change: transform;
+}
+
 .phone-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  transform-origin: top left;
+  will-change: transform;
   padding: 7px;
   border-radius: 34px;
   background: #25282b;
   border: 2px solid #4b4d50;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   box-shadow:
     inset 0 0 0 2px #090a0b,
     inset 0 0 0 4px #85888a,
@@ -283,7 +358,7 @@ body {
   flex-direction: column;
   align-items: center;
 }
-.user-meta strong { font-size: 12px; line-height: 14px; }
+.user-meta strong { font-size: .75rem; line-height: 1.2; }
 .user-meta strong::after {
   content: "⌄";
   margin-left: 3px;
@@ -343,7 +418,8 @@ body {
   padding: 8px 11px;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-  font-size: clamp(12px, 3vw, 14px);
+  min-width: 0;
+  font-size: clamp(.75rem, 3vw, .875rem);
   line-height: 1.3;
 }
 .chat-bubble.gray {
@@ -388,7 +464,7 @@ body {
   border-bottom-left-radius: 5px;
   background: #e9e9eb;
   color: #636366;
-  font-size: clamp(12px, 3vw, 14px);
+  font-size: clamp(.75rem, 3vw, .875rem);
   line-height: 1;
 }
 .typing-indicator[hidden] { display: none; }
@@ -547,7 +623,7 @@ body {
   border: 1px solid #d1d1d6;
   border-radius: 16px;
   color: #8e8e93;
-  font-size: 10.5px;
+  font-size: .65625rem;
 }
 .chat-footer .mic {
   background: transparent;
@@ -650,7 +726,7 @@ body {
     gap: 6px;
     padding: 7px;
   }
-  .editor-button { padding: 0 7px; font-size: 12px; }
+  .editor-button { padding: 0 7px; font-size: .75rem; }
 }
 
 @media (max-width: 600px) {
@@ -702,9 +778,7 @@ body {
   }
   .editor-panel input,
   .editor-panel textarea,
-  .editor-panel select {
-    font-size: 13px;
-  }
+  .editor-panel select { font-size: .8125rem; }
 }
 
 @media (max-width: 600px) and (orientation: landscape) {

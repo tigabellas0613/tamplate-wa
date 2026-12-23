@@ -7,6 +7,25 @@ const messageTimeInput = document.getElementById("messageTimeInput");
 const messageStyleInput = document.getElementById("messageStyleInput");
 const playbackIntervalSeconds = 3;
 
+const phone = document.querySelector(".phone");
+const phoneRender = document.querySelector(".phone-render");
+const phoneFrame = document.querySelector(".phone-frame");
+
+function updatePhoneRenderScale() {
+  const width = phone.clientWidth;
+  const height = phone.clientHeight;
+  if (!width || !height) return;
+
+  phoneFrame.style.transform = `scale(${1080 / width}, ${1920 / height})`;
+  phoneRender.style.transform = `scale(${width / 1080}, ${height / 1920})`;
+}
+
+updatePhoneRenderScale();
+window.addEventListener("resize", updatePhoneRenderScale);
+if (typeof ResizeObserver !== "undefined") {
+  new ResizeObserver(updatePhoneRenderScale).observe(phone);
+}
+
 function escapeHtml(text) {
   const temp = document.createElement("div");
   temp.textContent = text;
@@ -144,3 +163,66 @@ playButton.addEventListener("click", () => {
   showTypingIndicator();
   playNextBubble();
 });
+
+const assistiveBtn = document.getElementById("assistiveBtn");
+let assistiveDrag = null;
+let suppressAssistiveClick = false;
+let assistiveIdleTimer = null;
+
+function wakeAssistiveButton() {
+  assistiveBtn.classList.remove("idle");
+  clearTimeout(assistiveIdleTimer);
+  assistiveIdleTimer = setTimeout(() => assistiveBtn.classList.add("idle"), 3000);
+}
+
+assistiveBtn.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+
+  const bounds = assistiveBtn.getBoundingClientRect();
+  assistiveDrag = {
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    left: bounds.left,
+    top: bounds.top,
+    moved: false
+  };
+  assistiveBtn.setPointerCapture(event.pointerId);
+  wakeAssistiveButton();
+});
+
+assistiveBtn.addEventListener("pointermove", event => {
+  if (!assistiveDrag || event.pointerId !== assistiveDrag.pointerId) return;
+
+  const deltaX = event.clientX - assistiveDrag.startX;
+  const deltaY = event.clientY - assistiveDrag.startY;
+  if (Math.abs(deltaX) + Math.abs(deltaY) > 8) assistiveDrag.moved = true;
+  if (!assistiveDrag.moved) return;
+
+  const maxLeft = window.innerWidth - assistiveBtn.offsetWidth - 4;
+  const maxTop = window.innerHeight - assistiveBtn.offsetHeight - 4;
+  assistiveBtn.style.left = `${Math.max(4, Math.min(maxLeft, assistiveDrag.left + deltaX))}px`;
+  assistiveBtn.style.top = `${Math.max(4, Math.min(maxTop, assistiveDrag.top + deltaY))}px`;
+  assistiveBtn.style.right = "auto";
+  assistiveBtn.style.bottom = "auto";
+});
+
+assistiveBtn.addEventListener("pointerup", event => {
+  if (!assistiveDrag || event.pointerId !== assistiveDrag.pointerId) return;
+  if (assistiveDrag.moved) {
+    suppressAssistiveClick = true;
+    setTimeout(() => { suppressAssistiveClick = false; }, 0);
+  }
+  assistiveDrag = null;
+  wakeAssistiveButton();
+});
+
+assistiveBtn.addEventListener("pointercancel", () => {
+  assistiveDrag = null;
+});
+
+assistiveBtn.addEventListener("click", () => {
+  if (!suppressAssistiveClick) playButton.click();
+});
+
+wakeAssistiveButton();
